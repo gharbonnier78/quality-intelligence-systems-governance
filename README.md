@@ -4,6 +4,12 @@ This package contains an arXiv/scientific-style whitepaper:
 
 **Quality Intelligence: An Epistemic, Economic, and Governance Architecture for Evidence-Driven Software-Intensive Systems**
 
+<p align="center">
+  <a href="./main.pdf">
+    <img src="https://img.shields.io/badge/Open-Article-0B5FFF?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Open PDF">
+  </a>
+</p>
+
 ## Build
 
 Run:
