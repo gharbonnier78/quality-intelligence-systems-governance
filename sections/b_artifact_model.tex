@@ -1,0 +1,37 @@
+\section{Artifact model for implementation}
+
+A practical implementation can start with the following minimal data objects.
+
+\begin{longtable}{p{0.18\linewidth}p{0.30\linewidth}p{0.40\linewidth}}
+\caption{Minimal artifact model.}\label{tab:artifact-model}\\
+\toprule
+Object & Key fields & Purpose \\
+\midrule
+Claim & ID, statement, owner, criticality, linked objective & Unit of decision reasoning. \\
+Assumption & ID, statement, exposure score, review date, owner & Planning basis with residual exposure. \\
+Hypothesis & ID, statement, prior, falsification evidence, threshold & Testable uncertain proposition. \\
+Evidence & ID, source, maturity level, timestamp, artifact link, integrity status & Observation used for confidence updates. \\
+Risk & ID, cause, event, consequence, likelihood, impact, treatment, residual risk & Risk governance and treatment. \\
+Test case & ID, linked claim, linked requirement, data, environment, expected result & Controlled evidence plan. \\
+Execution & ID, test case, result, build, data seed, evidence link, defects & Evidence observation. \\
+Defect & ID, phase, severity, component, linked claim, root cause, evidence & Negative evidence and learning signal. \\
+Telemetry signal & ID, metric/log/trace, expected range, linked scenario, alert rule & Runtime evidence. \\
+Decision snapshot & ID, claims, evidence set, posterior state, residual risk, owner, decision & Audit unit. \\
+\bottomrule
+\end{longtable}
+
+\subsection{Incremental adoption path}
+
+The adoption path should be progressive.
+
+\begin{enumerate}[leftmargin=2em]
+  \item Start by making claims, assumptions, and evidence explicit in the MTP.
+  \item Add risk-to-test-to-evidence traceability in existing tools.
+  \item Add decision snapshots for release gates.
+  \item Add defect intelligence and lessons learned into playbooks.
+  \item Add observability signals as first-class test evidence.
+  \item Add Bayesian posterior models where enough data exists.
+  \item Add safe-zone and no-safe-zone analysis for executive governance.
+\end{enumerate}
+
+The key is not to wait for an ideal platform. \qi{} begins as a disciplined language, then becomes an evidence graph, then becomes a probabilistic decision system.

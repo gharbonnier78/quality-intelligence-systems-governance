@@ -1,0 +1,47 @@
+\section{Related work and intellectual lineage}
+
+\subsection{Scientific discovery as coupled search}
+
+The epistemic foundation of \qi{} is the idea that discovery and testing are not independent phases. Klahr and Dunbar's Scientific Discovery as Dual Search (SDDS) model describes scientific reasoning as interaction between a hypothesis space and an experiment space \citep{klahr1988dual}. The key implication for engineering is that evidence does not simply validate or invalidate a fixed statement; it reshapes the space of hypotheses worth considering next.
+
+In product and quality practice, this idea aligns with continuous discovery: discovery and delivery should not be separated into distant organizational silos. In the working notes that motivated this paper, Charrett's argument is summarized as follows: discovery and testing are the same inquiry--forming hypotheses and generating evidence--but organizations split them into product ownership and QA verification, causing loss of customer value and learning. The same notes connect this view to SDDS and continuous discovery habits, including the warning that AI can merely accelerate existing silos if it is applied as role-specific tooling rather than as a unified inquiry capability.
+
+The conclusion is central to \qi{}: the person or team designing evidence must understand the hypothesis being tested. Otherwise, a test can pass while the important claim remains unexamined.
+
+\subsection{Risk-based testing and Master Test Planning}
+
+Risk-based testing prioritizes test design and execution according to product and project risk. Standards such as ISO/IEC/IEEE 29119 provide vocabulary and document structures for test planning, test monitoring, test design, test execution, and completion reporting. The Master Test Plan (MTP) is especially relevant because it can act as the planning and governance artifact that binds test scope, levels, environments, responsibilities, evidence, risks, and release criteria.
+
+The practical limitation is that many MTPs remain document-centric. They describe a strategy, but do not explicitly compute how evidence updates confidence or when the evidence is sufficient for a decision. \qi{} reframes the MTP as a living evidence contract: it connects requirement, use case, risk, test, result, telemetry, defect, and decision.
+
+\subsection{Architecture rationale and systems engineering}
+
+Architecture decisions are claims under uncertainty: a pattern is expected to meet performance, security, operability, maintainability, cost, and integration constraints. ISO/IEC/IEEE 42010 frames architecture descriptions around stakeholders, concerns, viewpoints, and architecture decisions. ISO/IEC/IEEE 15288 and 15289 frame system lifecycle processes and information items. These standards do not by themselves provide a probabilistic decision engine, but they provide a natural structure for capturing the rationale and evidence that \qi{} requires.
+
+A \qi{} system therefore treats architecture rationale as evidence-bearing knowledge. For example, an architecture decision record may state that a cache, message broker, or active-active deployment strategy reduces latency or availability risk. Quality Intelligence asks: what evidence would make that claim credible, how does that evidence change residual risk, and what uncertainty remains?
+
+\subsection{Bayesian workflow and software economics}
+
+Bayesian inference offers a formal language for updating beliefs under uncertainty. Bayesian workflow emphasizes that inference is not only posterior sampling; it includes model specification, prior predictive checks, computation diagnostics, posterior predictive checks, model comparison, sensitivity analysis, and iterative model revision \citep{gelman2020bayesian,gabry2019visualization,vehtari2021rank}. This matters because a \qi{} model can create a false sense of precision if it converts weak assumptions into authoritative-looking numbers.
+
+Software economics provides the bridge to executive decision-making. Testing consumes cost but can reduce residual exposure. Let $u$ denote test effort, $R(u)$ residual risk, $L$ loss if a residual failure materializes, $C_T(u)$ test cost, and $M(u)$ adjusted margin. A minimal economic model is
+
+\begin{align}
+R(u) &= R_0 \exp(-\beta u), \\
+\mathbb{E}[\mathrm{Loss}(u)] &= \mathbb{E}[R(u)L], \\
+M(u) &= P - C_D - C_T(u) - \mathbb{E}[R(u)L],
+\end{align}
+
+where $P$ is price or value captured, $C_D$ development cost, $R_0$ initial risk, and $\beta$ test effectiveness. In a Bayesian setting, $R_0$, $\beta$, $L$, and costs are distributions, not constants.
+
+\subsection{Empirical humility: revisiting software truisms}
+
+A major lesson for \qi{} is that intuitive engineering truths must remain falsifiable. Menzies et al. revisited the delayed issue effect--the belief that the longer an issue remains in the lifecycle, the harder it becomes to resolve--using data from 171 software projects. Their study found no consistent evidence for the effect across that dataset, even though the belief had often justified major process investments \citep{menzies2016delayed}. The implication is not that early quality is unimportant; it is that a governance system should not rely on untested universal truisms. It should treat them as hypotheses conditioned by context.
+
+\qi{} incorporates this principle directly. A claim such as ``finding defects earlier always creates superior ROI'' becomes a contextual hypothesis, not dogma. The quality system must ask: in this architecture, with these tools, this team, this change model, this contractual exposure, and this cost structure, what evidence supports that claim?
+
+\subsection{Observability and shift-right evidence}
+
+Modern systems generate runtime evidence through logs, metrics, traces, user behavior analytics, incident records, and business KPIs. Shift-left practices build quality earlier; shift-right practices validate and improve quality in production-like or real environments. \qi{} integrates both: design reviews, model-based testing, and static analysis reduce early epistemic uncertainty, while observability and operational readiness testing update confidence under real conditions.
+
+The result is a continuous evidence lifecycle rather than a single acceptance event.

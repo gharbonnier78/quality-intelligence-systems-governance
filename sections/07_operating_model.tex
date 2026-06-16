@@ -1,0 +1,109 @@
+\section{Operating model for quality assurance and engineering}
+
+\subsection{The Master Test Plan as evidence contract}
+
+In a \qi{} operating model, the Master Test Plan is not a static QA document. It is the contract that defines how the organization will generate, evaluate, and govern evidence. It is a function of strategy, risk, value, and context:
+
+\begin{equation}
+Plans = f(MTP, Strategy, Risk, Value, Context, Constraints).
+\end{equation}
+
+The MTP should therefore include not only test scope and schedule, but also:
+
+\begin{itemize}[leftmargin=2em]
+  \item critical claims and risk hypotheses;
+  \item evidence types required for each claim;
+  \item traceability rules from requirements and architecture to evidence and decision;
+  \item treatment of requirements verified without test execution;
+  \item non-functional and operational readiness evidence;
+  \item data representativity strategy;
+  \item supplier evidence and SOW obligations;
+  \item defect taxonomy and evidence requirements;
+  \item release decision thresholds and residual risk acceptance process.
+\end{itemize}
+
+\subsection{From testing artifacts to evidence objects}
+
+A test case becomes an evidence object when it specifies:
+
+\begin{enumerate}[leftmargin=2em]
+  \item the claim or hypothesis it informs;
+  \item the preconditions and data representativity assumptions;
+  \item the expected result and why it matters;
+  \item the observability signals required to judge the result;
+  \item the link to requirement, model, risk, and release decision;
+  \item the evidence attachment and reproducibility path.
+\end{enumerate}
+
+This transforms test design from script writing into experimental design.
+
+\subsection{Shift-left and shift-right integration}
+
+\qi{} does not choose between shift-left and shift-right. It assigns evidence to the lifecycle stage where it has the highest value.
+
+\begin{table}[h]
+\centering
+\caption{Evidence across lifecycle stages.}
+\begin{tabularx}{\linewidth}{p{0.18\linewidth}X X}
+\toprule
+Stage & Main uncertainty reduced & Typical evidence \\
+\midrule
+Presales / discovery & Need, feasibility, cost, contract exposure & Assumption map, prototype, expert elicitation, historical analogies. \\
+Requirements & Ambiguity, testability, business alignment & Reviews, examples, acceptance criteria, process models. \\
+Architecture & NFR feasibility, integration risk, blast radius & Architecture decision records, simulations, threat models, capacity models. \\
+Implementation & Defect introduction, integration behavior & Unit tests, static analysis, contract tests, CI evidence. \\
+System validation & End-to-end correctness and representativity & Functional, NFR, migration, compatibility, performance, security tests. \\
+Pre-production & Operability and release readiness & ORT, runbooks, monitoring, rollback, incident drills. \\
+Production & Real behavior, resilience, user value & Telemetry, incidents, RUM, business KPIs, post-release validation. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Defect intelligence}
+
+Defects are not merely failures to fix; they are information. A defect updates beliefs about requirements, architecture, implementation, test adequacy, data quality, team process, and operational assumptions. A \qi{} defect record should therefore include not only symptoms and reproduction steps, but also:
+
+\begin{itemize}[leftmargin=2em]
+  \item detection phase and evidence source;
+  \item linked requirement, claim, or hypothesis;
+  \item probable origin and confidence;
+  \item affected architecture component or flow;
+  \item impact on residual risk and maturity;
+  \item regression or recurrence class;
+  \item learning action or playbook update.
+\end{itemize}
+
+Manual blame-oriented mapping of defects to developers is not a quality intelligence practice. The useful question is not ``who is guilty?'' but ``what system condition made this failure probable, and what evidence changes our belief about recurrence?'' Defect origin probability should be treated as telemetry-informed engineering analysis, not as personal attribution.
+
+\subsection{Automation and AI}
+
+Generative AI can be useful in \qi{}, but the dangerous failure mode is to automate the existing silo. AI-generated test cases without hypothesis ownership can produce more artifacts while reducing thinking. The safer pattern is:
+
+\begin{itemize}[leftmargin=2em]
+  \item AI assists in extracting candidate claims, assumptions, and risks from contracts, requirements, models, and incidents;
+  \item humans qualify which propositions become hypotheses;
+  \item AI proposes evidence strategies and traceability links;
+  \item humans approve the decision logic and risk acceptance;
+  \item automation executes tests, collects evidence, and updates dashboards;
+  \item Bayesian or statistical models update confidence with transparent assumptions.
+\end{itemize}
+
+The principle is: AI may accelerate evidence work, but it must not obscure responsibility for hypotheses and decisions.
+
+\subsection{Capability maturity}
+
+\qi{} maturity can be defined across six dimensions:
+
+\begin{longtable}{p{0.18\linewidth}p{0.70\linewidth}}
+\caption{Quality Intelligence maturity dimensions.}\label{tab:maturity}\\
+\toprule
+Dimension & Maturity question \\
+\midrule
+Traceability & Can every critical claim be linked to requirements, risks, evidence, and decisions? \\
+Evidence semantics & Do test and telemetry signals explicitly update hypotheses or only report status? \\
+Risk economics & Are residual risk and validation cost linked to margin and governance thresholds? \\
+Lifecycle integration & Is evidence generated from presales/design to production learning? \\
+Governance & Are decisions snapshotted with owners, rationale, residual risk, and change control? \\
+Learning & Are outcomes used to recalibrate priors, playbooks, and future estimates? \\
+\bottomrule
+\end{longtable}

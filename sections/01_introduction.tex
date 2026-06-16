@@ -1,0 +1,61 @@
+\section{Introduction: from quality assurance to quality intelligence}
+
+Software-intensive systems are increasingly governed under conditions of technical coupling, contractual pressure, regulatory exposure, operational uncertainty, and economic constraint. In such contexts, quality cannot be reduced to a late test phase, a coverage percentage, or a defect count. These signals are necessary, but they are not sufficient to answer the executive question: \emph{can we responsibly decide to proceed?}
+
+This paper introduces \qi{} as a discipline and architecture for answering that question. The term designates the organizational and technical capability to transform heterogeneous evidence into decision-grade confidence. In this view, quality is not merely the property of an artifact; it is a decision function over uncertainty. The function receives claims about value, requirements, architecture, implementation, operations, compliance, and economics; then it produces confidence updates, residual risk statements, and recommendations such as go, conditional go, no-go, additional evidence, mitigation, redesign, scope change, or contractual escalation.
+
+The need for such a discipline is visible in four recurring failure patterns.
+
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Verification without discovery.} Teams verify that the product behaves as specified, while the specification itself may encode the wrong need, the wrong operational assumptions, or an incomplete model of value.
+  \item \textbf{Evidence without decision semantics.} Organizations collect test results, logs, screenshots, dashboards, and defect tickets, yet cannot explain how those observations update confidence in a release decision.
+  \item \textbf{Risk without economics.} Risk registers and severity grids exist, but they are not connected to marginal testing cost, residual exposure, contract margin, or opportunity cost.
+  \item \textbf{Governance without learning.} Steering committees review indicators, but the underlying hypotheses and assumptions are not updated as first-class engineering objects.
+\end{enumerate}
+
+\qi{} addresses these patterns by treating quality as a structured inquiry. The fundamental unit is not the test case; it is the \emph{claim}. A claim is any proposition that must hold for the initiative to be successful: a need is real, a requirement is correct, a design is feasible, a control is effective, a user journey is usable, a system is operable, a supplier deliverable is adequate, or a residual risk is acceptable. Each claim depends on assumptions. Some assumptions are stable enough to be tracked as exposure; others are uncertain enough to become hypotheses that must be falsified or confirmed through evidence. Evidence then changes confidence, and confidence determines whether residual risk and margin are acceptable.
+
+The proposed decision grammar is therefore:
+
+\begin{center}
+\Large
+\textbf{Claim $\rightarrow$ Assumptions $\rightarrow$ Evidence $\rightarrow$ Confidence Update $\rightarrow$ Residual Risk $\rightarrow$ Decision.}
+\end{center}
+
+This grammar is deliberately compatible with risk-based testing, ISO-style governance, continuous delivery, system architecture reviews, Bayesian inference, and executive decision-making. It can be implemented manually through disciplined test strategy and evidence reviews, or progressively automated through knowledge graphs, requirements repositories, observability platforms, defect analytics, and probabilistic models.
+
+\subsection{Motivating example}
+
+Consider a government-facing identity system that includes biometric acquisition, authentication, business workflow, audit logging, and high-visibility operational events. A conventional release review may ask whether functional tests passed, defects were resolved, and contractual requirements were traced. A \qi{} review asks stronger questions:
+
+\begin{itemize}[leftmargin=2em]
+  \item What critical claims must be true for the release to be acceptable?
+  \item Which assumptions could invalidate those claims?
+  \item Which evidence sources discriminate between acceptable and unacceptable risk?
+  \item How has confidence changed since the previous milestone?
+  \item What residual uncertainty remains, and is it epistemic or aleatory?
+  \item Does the posterior risk satisfy the release threshold?
+  \item Does the posterior economic margin remain acceptable?
+  \item If no test strategy can satisfy both constraints, what system transformation is required?
+\end{itemize}
+
+This shifts the role of quality from inspection to intelligence. The quality function becomes a producer of decision knowledge for engineering leaders and executive committees.
+
+\subsection{Contributions}
+
+The whitepaper makes six contributions.
+
+\begin{enumerate}[leftmargin=2em]
+  \item A definition of \qi{} as a systems-engineering capability for evidence-driven decision-making.
+  \item A formal decision loop connecting claims, assumptions, evidence, confidence, residual risk, and decisions.
+  \item A distinction between assumptions and hypotheses, with a risk exposure model for assumptions and a falsification model for hypotheses.
+  \item A Bayesian-economic formulation of release readiness using posterior thresholds on residual risk and adjusted margin.
+  \item A governance architecture connecting Master Test Plans, traceability repositories, observability, risk registers, and CoDir-level decision rights.
+  \item A research and implementation roadmap for validating \qi{} on real programs.
+\end{enumerate}
+
+\subsection{Scope and positioning}
+
+This is a methodological and architectural whitepaper, not a claim that the proposed system has already been empirically validated across multiple industrial datasets. Its scientific claim is that quality governance can be formalized as an evidence-updating problem under uncertainty. Its engineering claim is that existing artifacts--requirements, architecture models, test plans, defects, telemetry, logs, operational readiness checks, supplier evidence, and financial baselines--can be organized as inputs to that decision problem. Its managerial claim is that this reorganization changes the role of quality from a reporting function to a strategic decision function.
+
+The paper intentionally avoids proposing a fully autonomous release-blocking system. For critical systems, the target is decision support with explicit human accountability, not automated governance without judgment. The system may compute posterior probabilities, safe zones, and sensitivity analyses, but the decision remains owned by accountable leadership.

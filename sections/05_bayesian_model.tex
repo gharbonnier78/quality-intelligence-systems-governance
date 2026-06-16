@@ -1,0 +1,120 @@
+\section{Bayesian-economic decision model}
+
+\subsection{Decision variables}
+
+Let $s$ denote the system or release under assessment. Let $u \geq 0$ denote validation effort, including testing, review, simulation, observability validation, data preparation, operational readiness rehearsal, and audit work. Let $R_s(u)$ be the residual probability of unacceptable failure after effort $u$. Let $L_s$ be the loss distribution if such a failure occurs. Let $C_T(u)$ be validation cost, $C_D$ development cost, and $P$ price or economic value captured. The adjusted margin is
+
+\begin{equation}
+M_s(u) = P - C_D - C_T(u) - R_s(u)L_s.
+\end{equation}
+
+Because $R_s(u)$ and $L_s$ are uncertain, $M_s(u)$ is also uncertain. The decision is therefore not based on a point estimate, but on posterior distributions conditioned on evidence $\evidence$.
+
+\subsection{Risk compression model}
+
+A minimal risk compression model is exponential:
+
+\begin{equation}
+R_s(u) = R_{0,s}\exp(-\beta_s u),
+\end{equation}
+
+where $R_{0,s}$ is initial residual-risk exposure before validation and $\beta_s$ is validation effectiveness. This form is not asserted as universally true. It is a baseline model to be compared against alternatives such as Musa-Okumoto reliability growth, Weibull models, imperfect debugging models, or empirical non-parametric curves.
+
+The key concept is not the exponential form itself, but the idea that testing and evidence acquisition compress uncertainty and residual risk with diminishing returns.
+
+\subsection{Dual posterior decision gate}
+
+A release is acceptable only if two posterior conditions are satisfied:
+
+\begin{align}
+\Pr(R_s(u) \leq R_{\max} \mid \evidence) &\geq \tau_R, \\
+\Pr(M_s(u) \geq M_{\min} \mid \evidence) &\geq \tau_M,
+\end{align}
+
+where $R_{\max}$ is the maximum acceptable residual risk, $M_{\min}$ is the minimum acceptable adjusted margin, and $\tau_R,\tau_M$ are decision confidence thresholds, often 0.90 or 0.95 in governance scenarios.
+
+The safe zone is the set of efforts satisfying both constraints:
+
+\begin{equation}
+\safezone = \left\{u: \Pr(R_s(u) \leq R_{\max} \mid \evidence) \geq \tau_R \; \wedge \; \Pr(M_s(u) \geq M_{\min} \mid \evidence) \geq \tau_M \right\}.
+\end{equation}
+
+If $\safezone$ is non-empty, the organization can select an effort level according to a secondary objective, such as minimizing expected cost or maximizing risk reduction per cost. If $\safezone$ is empty, more testing is not automatically the answer.
+
+\subsection{No-safe-zone diagnosis}
+
+The no-safe-zone condition is
+
+\begin{equation}
+\safezone = \varnothing.
+\end{equation}
+
+This condition means there is no validation effort $u$ that simultaneously satisfies residual risk and margin constraints under current assumptions. It is a powerful governance signal because it prevents the quality function from absorbing a structural system problem.
+
+When $\safezone = \varnothing$, possible transformations include:
+
+\begin{itemize}[leftmargin=2em]
+  \item reduce $R_0$ through architecture simplification, clearer requirements, better supplier qualification, or reduced scope;
+  \item increase $\beta$ through automation, better testability, model-based testing, improved observability, or more representative data;
+  \item reduce $L$ through blast-radius reduction, rollback, feature flags, canary deployment, operational fallback, insurance, or contractual risk transfer;
+  \item increase $M_{\min}$ feasibility by renegotiating price, scope, schedule, warranty assumptions, or acceptance criteria;
+  \item change the release strategy from big bang to staged rollout, shadow mode, controlled pilot, or conditional go.
+\end{itemize}
+
+\subsection{Illustrative safe-zone geometry}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\linewidth,
+    height=7cm,
+    xlabel={Validation effort $u$},
+    ylabel={Probability of satisfying threshold},
+    xmin=0, xmax=100,
+    ymin=0, ymax=1.05,
+    grid=major,
+    legend pos=south east,
+    domain=0:100,
+    samples=150
+]
+\addplot[blue, thick] {1-exp(-0.045*x)};
+\addlegendentry{$\Pr(R(u)\leq R_{\max})$}
+\addplot[orange, thick] {exp(-((x-48)^2)/1800)};
+\addlegendentry{$\Pr(M(u)\geq M_{\min})$}
+\addplot[black, dashed] {0.95};
+\addlegendentry{Decision threshold}
+\addplot[green!40, opacity=0.35] coordinates {(67,0) (78,0) (78,1.05) (67,1.05)} -- cycle;
+\node at (axis cs:72.5,0.17) {\small safe zone};
+\end{axis}
+\end{tikzpicture}
+\caption{Illustrative dual-threshold safe zone. Risk acceptability increases with effort; margin acceptability eventually declines as validation cost dominates. The feasible governance region is their overlap above the decision threshold.}
+\label{fig:safe-zone}
+\end{figure}
+
+\Cref{fig:safe-zone} illustrates the central managerial insight. More validation generally increases confidence about risk, but it can reduce economic viability. The optimum is not maximum testing; it is sufficient evidence at acceptable residual exposure and acceptable margin.
+
+\subsection{Value of information}
+
+Evidence acquisition should be prioritized by expected value of information (EVI). Let $a$ be the action chosen after evidence and $U(a,\theta)$ be utility under uncertain state $\theta$. The expected value of sample information for candidate evidence $E$ is
+
+\begin{equation}
+\mathrm{EVSI}(E) = \mathbb{E}_{E}\left[ \max_a \mathbb{E}_{\theta\mid E}[U(a,\theta)] \right] - \max_a \mathbb{E}_{\theta}[U(a,\theta)] - C(E).
+\end{equation}
+
+A test with low or negative EVSI should not be prioritized merely because it is easy to execute. Conversely, an expensive test may be justified if it discriminates between a viable and non-viable release decision.
+
+\subsection{Model validation}
+
+A credible \qi{} model must follow Bayesian workflow discipline:
+
+\begin{itemize}[leftmargin=2em]
+  \item prior predictive checks: do priors imply plausible risk and cost scenarios?
+  \item computation diagnostics: do chains mix and converge?
+  \item posterior predictive checks: can the model reproduce observed outcomes?
+  \item calibration: when the model states 95\% confidence, does empirical frequency support it?
+  \item sensitivity analysis: do decisions change under plausible variations of $R_0$, $\beta$, $L$, dependence, or cost?
+  \item model comparison: are alternative reliability-growth or risk models more predictive?
+\end{itemize}
+
+Without these steps, \qi{} becomes decorative analytics. With them, it becomes a disciplined learning system.

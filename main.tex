@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\definecolor{qblue}{HTML}{0B4F6C}
+\definecolor{qcyan}{HTML}{01BAEF}
+\definecolor{qamber}{HTML}{F9A03F}
+\definecolor{qred}{HTML}{D7263D}
+\definecolor{qgreen}{HTML}{2E8B57}
+\definecolor{qgray}{HTML}{3A3A3A}
+
+\newcommand{\qi}{\textsc{Quality Intelligence}}
+\newcommand{\stratq}{\textsc{STRAT-Q}}
+\newcommand{\mtp}{\textsc{MTP}}
+\newcommand{\codir}{\textsc{CoDir}}
+\newcommand{\safezone}{\mathcal{S}}
+\newcommand{\risk}{\mathcal{R}}
+\newcommand{\evidence}{\mathcal{E}}
+\newcommand{\claim}{\mathcal{C}}
+
+\title{\textbf{Quality Intelligence}\\
+\large An Epistemic, Economic, and Governance Architecture for Evidence-Driven Software-Intensive Systems}
+\author{Guillaume Harbonnier\\
+\small Working whitepaper -- STRAT-Q / Quality Governance Research Notes}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This whitepaper proposes \emph{Quality Intelligence} as a systems-engineering architecture for transforming quality assurance from a downstream verification function into a decision intelligence capability. The core claim is that quality in complex software-intensive systems is not the accumulation of test executions, but the disciplined compression of uncertainty about whether a solution is valuable, feasible, safe, compliant, operable, and economically acceptable. We define Quality Intelligence as the capability to transform claims, assumptions, requirements, risks, test results, traces, defects, operational telemetry, and economic constraints into auditable confidence updates and governance decisions. The paper integrates five traditions: scientific discovery as coupled hypothesis and experiment search; risk-based testing and master test planning; Bayesian decision analysis; architecture rationale and systems engineering governance; and legal/compliance-oriented evidence management. The proposed framework formalizes a decision loop: \emph{Claim $\rightarrow$ Assumptions $\rightarrow$ Evidence $\rightarrow$ Confidence Update $\rightarrow$ Residual Risk $\rightarrow$ Decision}. It also distinguishes assumptions from hypotheses, separates epistemic from aleatory uncertainty, and introduces a dual-threshold decision gate in which release readiness requires both acceptable residual risk and acceptable economic margin under posterior uncertainty. A specific contribution is the notion of a \emph{no-safe-zone} diagnosis: when no feasible level of test effort can satisfy risk and margin constraints simultaneously, the organization must transform the system, scope, architecture, observability, or contractual strategy rather than merely ``test more.'' The intended audience is engineering leadership, quality leaders, solution architects, product and program governance, and executive committees deciding under uncertainty.
+\end{abstract}
+
+\textbf{Keywords:} quality intelligence; Bayesian decision analysis; systems engineering; risk-based testing; Master Test Plan; evidence governance; software economics; STRAT-Q; observability; ISO 29119; ISO 31000; architecture rationale.
+
+\tableofcontents
+\newpage
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_definition}
+\input{sections/04_architecture}
+\input{sections/05_bayesian_model}
+\input{sections/05b_probabilistic_kernel}
+\input{sections/06_governance}
+\input{sections/07_operating_model}
+\input{sections/08_legal}
+\input{sections/09_research_protocol}
+\input{sections/10_conclusion}
+
+\appendix
+\input{sections/a_formal_spec}
+\input{sections/b_artifact_model}
+
+\input{refs_manual}
+
+\end{document}

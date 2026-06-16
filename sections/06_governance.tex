@@ -1,0 +1,85 @@
+\section{CoDir and governance view}
+
+\subsection{What the executive committee needs}
+
+A \codir{} or executive committee does not need raw test evidence in full detail. It needs decision intelligence: a compact, traceable synthesis of what is known, what remains uncertain, what risk is accepted, what margin remains, and what decision is recommended.
+
+A \qi{} release board should therefore answer six questions.
+
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Strategic fit:} does the release still serve the intended business and operational objective?
+  \item \textbf{Evidence sufficiency:} are the critical claims supported by appropriate evidence maturity?
+  \item \textbf{Residual risk:} which risks remain and who accepts them?
+  \item \textbf{Economic viability:} is adjusted margin still acceptable under uncertainty?
+  \item \textbf{Legal and contractual posture:} are obligations, constraints, and evidence requirements satisfied?
+  \item \textbf{Decision path:} go, conditional go, no-go, more evidence, mitigation, or transformation?
+\end{enumerate}
+
+\subsection{Decision taxonomy}
+
+\begin{table}[h]
+\centering
+\caption{Governance decision taxonomy.}
+\begin{tabularx}{\linewidth}{p{0.20\linewidth}X X}
+\toprule
+Decision & Condition & Governance implication \\
+\midrule
+Go & Risk and margin posteriors satisfy thresholds; critical evidence complete & Proceed with release and archive decision snapshot. \\
+Conditional go & Thresholds satisfied only under explicit compensating controls & Proceed with time-bound actions, monitoring, and risk owner. \\
+More evidence & Posterior uncertainty remains high and EVSI is positive & Execute targeted evidence plan before decision. \\
+Mitigate & Specific risk prevents threshold satisfaction but treatment is feasible & Implement mitigation and update posterior. \\
+Transform & No safe zone under current architecture/scope/economics & Change system, release strategy, scope, or contract assumptions. \\
+No-go & Residual exposure or legal/contractual block unacceptable & Stop release and escalate decision record. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Quality Intelligence board}
+
+A practical \qi{} board contains:
+
+\begin{itemize}[leftmargin=2em]
+  \item top claims and confidence levels;
+  \item high-impact assumptions and hypotheses;
+  \item residual risk posterior and trend;
+  \item adjusted margin posterior and trend;
+  \item evidence coverage by claim, risk, requirement, and architecture decision;
+  \item defect origin and defect-class distribution;
+  \item operational readiness status;
+  \item legal, data, and supplier evidence status;
+  \item decision recommendation and rationale.
+\end{itemize}
+
+\subsection{Governance snapshots}
+
+Every major decision must produce a snapshot:
+
+\begin{equation}
+Snapshot_t = \{C_t, A_t, H_t, E_t, P_t, R_t, M_t, D_t, Owner_t\},
+\end{equation}
+
+where $C_t$ are claims, $A_t$ assumptions, $H_t$ hypotheses, $E_t$ evidence, $P_t$ posterior beliefs, $R_t$ residual risks, $M_t$ margin distributions, $D_t$ decisions, and $Owner_t$ accountable decision owners at time $t$.
+
+This snapshot is the audit unit. It should be immutable once signed off, even if the live MTP continues to evolve.
+
+\subsection{RACI and accountability}
+
+Quality Intelligence is cross-functional. A typical RACI includes:
+
+\begin{longtable}{p{0.22\linewidth}p{0.18\linewidth}p{0.48\linewidth}}
+\caption{Illustrative RACI for Quality Intelligence.}\label{tab:raci}\\
+\toprule
+Role & Accountability & Contribution \\
+\midrule
+Program / CoDir & Accountable decision & Risk tolerance, margin threshold, go/no-go ownership. \\
+Product / Business & Value claims & Need, outcomes, user validation, acceptance criteria. \\
+Architecture & Design claims & Rationale, constraints, trade-offs, NFR feasibility. \\
+QA / QE & Evidence strategy & MTP, risk-based test design, evidence sufficiency, defect governance. \\
+SRE / Operations & Operability claims & Monitoring, resilience, incident response, ORT, runbooks. \\
+Security / Privacy / Legal & Compliance claims & Regulatory obligations, data controls, legal sign-off, contractual evidence. \\
+Finance / Commercial & Economic claims & Margin threshold, cost baseline, risk exposure valuation. \\
+Suppliers & Delegated evidence & SOW evidence, test reports, compliance artifacts, remediation. \\
+\bottomrule
+\end{longtable}
+
+The governance principle is simple: evidence generation can be delegated, but decision accountability cannot.

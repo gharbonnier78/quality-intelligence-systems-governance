@@ -1,0 +1,82 @@
+\section{Reference architecture}
+
+\subsection{Layered systems architecture}
+
+\qi{} requires a layered architecture because its inputs and outputs live at different abstraction levels. A practical reference model contains seven layers.
+
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{System and context model.} Contracts, business objectives, stakeholder concerns, operational context, architecture views, use cases, processes, interfaces, and data models.
+  \item \textbf{Traceability graph.} Links between needs, requirements, risks, architecture decisions, model elements, test cases, test executions, defects, incidents, telemetry, and decisions.
+  \item \textbf{Evidence fabric.} Test results, review outcomes, logs, traces, metrics, screenshots, data extracts, audit records, supplier evidence, and operational readiness artifacts.
+  \item \textbf{Risk and hypothesis model.} Claims, assumptions, hypotheses, risk registers, treatment decisions, likelihood/impact distributions, and dependency structures.
+  \item \textbf{Inference and decision layer.} Bayesian updates, risk compression curves, safe-zone computation, sensitivity analysis, and decision recommendations.
+  \item \textbf{Governance and accountability layer.} RACI, sign-off, change control, legal review, risk acceptance, and audit trail.
+  \item \textbf{Learning and capitalization layer.} Playbooks, reusable test assets, post-incident learning, defect taxonomy, calibration data, and estimation feedback loops.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  layer/.style={draw, rounded corners, thick, minimum width=13.5cm, minimum height=0.8cm, align=center},
+  arr/.style={-{Latex[length=3mm]}, thick}
+]
+\node[layer, fill=blue!5] (l1) {1. System and Context Model: contract, objectives, architecture, use cases, data, operations};
+\node[layer, below=0.15cm of l1, fill=cyan!6] (l2) {2. Traceability Graph: need $\leftrightarrow$ requirement $\leftrightarrow$ risk $\leftrightarrow$ test $\leftrightarrow$ evidence $\leftrightarrow$ decision};
+\node[layer, below=0.15cm of l2, fill=green!6] (l3) {3. Evidence Fabric: tests, reviews, logs, traces, metrics, incidents, UAT, ORT, supplier evidence};
+\node[layer, below=0.15cm of l3, fill=orange!8] (l4) {4. Risk and Hypothesis Model: claims, assumptions, priors, likelihoods, dependencies};
+\node[layer, below=0.15cm of l4, fill=red!6] (l5) {5. Inference and Decision Layer: posterior updates, safe zone, margin, sensitivity};
+\node[layer, below=0.15cm of l5, fill=purple!6] (l6) {6. Governance and Accountability: RACI, sign-off, CRs, legal, risk acceptance, audit};
+\node[layer, below=0.15cm of l6, fill=gray!10] (l7) {7. Learning and Capitalization: playbooks, calibration, lessons, reusable assets};
+\draw[arr] ([xshift=-6.5cm]l1.south) -- ([xshift=-6.5cm]l7.north);
+\draw[arr] ([xshift=6.5cm]l7.north) -- ([xshift=6.5cm]l1.south);
+\end{tikzpicture}
+\caption{Reference architecture for Quality Intelligence. The left arrow represents evidence flow; the right arrow represents learning and model revision.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Traceability as a decision graph}
+
+Traditional traceability often demonstrates coverage: requirement $\rightarrow$ test case $\rightarrow$ execution. \qi{} extends this into a decision graph:
+
+\begin{equation}
+G = (V,E), \quad V = \{N, Rq, A, H, D, T, X, B, I, O, Dec\},
+\end{equation}
+
+where $N$ are needs, $Rq$ requirements, $A$ assumptions, $H$ hypotheses, $D$ architecture decisions, $T$ tests, $X$ executions, $B$ defects, $I$ incidents, $O$ observations, and $Dec$ decisions.
+
+The graph must support queries such as:
+
+\begin{itemize}[leftmargin=2em]
+  \item Which high-risk claims remain weakly evidenced?
+  \item Which requirements are verified by review or audit rather than test execution?
+  \item Which defects update confidence about which architecture assumptions?
+  \item Which telemetry signals validate non-functional claims after deployment?
+  \item Which supplier deliverables contribute evidence to release readiness?
+  \item Which accepted residual risks were known at sign-off?
+\end{itemize}
+
+\subsection{Evidence maturity}
+
+Evidence is not binary. \qi{} ranks evidence by decision usefulness. A possible maturity scale is:
+
+\begin{longtable}{p{0.12\linewidth}p{0.22\linewidth}p{0.55\linewidth}}
+\caption{Evidence maturity scale.}\label{tab:evidence-maturity}\\
+\toprule
+Level & Evidence type & Interpretation \\
+\midrule
+0 & Assertion & Claim is stated but not independently supported. \\
+1 & Review evidence & Claim has been checked by qualified stakeholders or peers. \\
+2 & Controlled test evidence & Claim is supported by controlled test execution with documented data and expected results. \\
+3 & Representative evidence & Claim is supported under representative data, environments, devices, interfaces, or operational profiles. \\
+4 & Operational evidence & Claim is supported by production-like or real operational telemetry, incident learning, or user behavior data. \\
+5 & Calibrated decision evidence & Evidence has known predictive value and is calibrated against historical outcomes. \\
+\bottomrule
+\end{longtable}
+
+The goal of a test strategy is not to maximize all evidence levels for all claims. It is to allocate evidence maturity according to criticality, uncertainty, and decision impact.
+
+\subsection{Design-time and runtime evidence}
+
+A central principle of \qi{} is that quality signals should be designed before the system exists. Observability, auditability, and evidence generation are architectural concerns. A use case should identify not only expected behavior, but also required signals: logs, traces, metrics, audit events, data consistency checks, and business KPIs. When implemented, those signals become the reference matrix for both automated testing and operational monitoring.
+
+This closes the lifecycle: design defines expected evidence; tests validate that evidence is emitted correctly; runtime observability confirms that the system behaves as required in the field.

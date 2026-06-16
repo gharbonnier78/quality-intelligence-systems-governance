@@ -1,0 +1,50 @@
+\section{Formal specification of the decision grammar}
+
+Let $\claim_i$ be a claim. Each claim is supported by a set of assumptions $A_i = \{a_{i1},\ldots,a_{in}\}$ and hypotheses $H_i = \{h_{i1},\ldots,h_{im}\}$. Each hypothesis has a prior probability distribution $p(h_{ij})$ and an evidence plan $\Pi(h_{ij})$.
+
+\subsection{Assumption exposure}
+
+For an assumption $a$, define exposure:
+
+\begin{equation}
+Exposure(a)=P(a=false)\cdot Impact(a=false)\cdot Dependency(a).
+\end{equation}
+
+The dependency term can be computed from the traceability graph as the number or weighted criticality of downstream claims relying on $a$.
+
+\subsection{Hypothesis update}
+
+For hypothesis $h$ and evidence $e$:
+
+\begin{equation}
+P(h\mid e)=\frac{P(e\mid h)P(h)}{P(e\mid h)P(h)+P(e\mid \neg h)P(\neg h)}.
+\end{equation}
+
+For sequential evidence $e_1,\ldots,e_k$, the posterior after $k$ observations becomes the prior for the next observation, assuming the model structure remains valid.
+
+\subsection{Decision rule}
+
+A decision $d$ is admissible when its expected utility under posterior uncertainty exceeds the next best alternative and all mandatory constraints are satisfied:
+
+\begin{equation}
+ d^* = \arg\max_{d\in D} \mathbb{E}_{\theta\mid \evidence}[U(d,\theta)]
+\end{equation}
+
+subject to:
+
+\begin{align}
+\Pr(R(d,\theta) \leq R_{\max}\mid \evidence) &\geq \tau_R, \\
+\Pr(M(d,\theta) \geq M_{\min}\mid \evidence) &\geq \tau_M, \\
+Compliance(d) &= true, \\
+Accountability(d) &= assigned.
+\end{align}
+
+\subsection{Learning update}
+
+After the decision outcome is observed, the system updates calibration data:
+
+\begin{equation}
+Calibration_{t+1}=Update(Calibration_t, Prediction_t, Outcome_t, Context_t).
+\end{equation}
+
+This learning loop is what differentiates \qi{} from static governance.

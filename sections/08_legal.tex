@@ -1,0 +1,64 @@
+\section{Legal, contractual, and compliance considerations}
+
+\subsection{Why legal belongs in quality intelligence}
+
+For regulated or contract-critical systems, quality claims are not purely technical. They can include contractual acceptance criteria, data protection obligations, auditability, non-repudiation, accessibility, cybersecurity, export control, and AI governance. A system may pass functional tests and still be unacceptable because the evidence does not satisfy legal or contractual obligations.
+
+Legal and compliance concerns should therefore appear as first-class claims in the \qi{} graph. Examples include:
+
+\begin{itemize}[leftmargin=2em]
+  \item all contractual requirements are traced, verified, or explicitly justified;
+  \item personal data used for testing follows consent, minimization, retention, and access-control rules;
+  \item biometric or sensitive data processing has specific lawful basis and controls;
+  \item supplier deliverables include auditable evidence;
+  \item production validation respects security, privacy, and operational safety boundaries;
+  \item AI-assisted components have documented intended use, limitations, evaluation, and monitoring.
+\end{itemize}
+
+\subsection{GDPR and data protection}
+
+Under the GDPR, personal data processing requires lawful basis, purpose limitation, data minimization, transparency, security, and rights management. Biometric data used for identification can fall under special-category data, requiring stronger justification and safeguards. In \qi{}, this becomes an evidence problem: if test data includes personal or biometric information, the system must record why the data is needed, what alternatives were considered, who authorized it, how it is protected, how long it is retained, and how evidence can be audited.
+
+A \qi{} test data strategy should prefer synthetic, anonymized, or generated data unless representativity requires controlled real-data campaigns. When real data is necessary, the evidence package must include authorization, consent or lawful basis, participant criteria, security controls, deletion plan, and test purpose.
+
+\subsection{AI Act and AI-enabled quality systems}
+
+If \qi{} uses AI models for risk classification, defect origin probability, test generation, anomaly detection, or release decision support, the organization must classify the AI system according to applicable regulation and internal governance. The EU AI Act follows a risk-based logic and imposes stricter obligations on high-risk systems, including risk management, data governance, technical documentation, transparency, human oversight, accuracy, robustness, and cybersecurity \citep{euai2024,kelly2024ai}. Even when a \qi{} model is not itself a regulated high-risk AI system, similar controls are good engineering practice.
+
+The governance rule is:
+
+\begin{quote}
+An AI component may recommend, summarize, rank, or detect; it must not silently own risk acceptance.
+\end{quote}
+
+\subsection{Contractual evidence and supplier governance}
+
+When work is outsourced or distributed across suppliers, the test strategy remains global even if execution is distributed. Supplier SOWs should specify:
+
+\begin{itemize}[leftmargin=2em]
+  \item claims and requirements in scope;
+  \item required evidence types and formats;
+  \item traceability identifiers;
+  \item acceptance criteria and KPIs;
+  \item defect reporting attributes;
+  \item access to logs, traces, and test data;
+  \item change-control obligations;
+  \item audit and retention obligations.
+\end{itemize}
+
+A supplier test report that cannot be linked to the program MTP, risk register, and evidence graph is not decision-grade evidence.
+
+\subsection{Safety, ethics, and organizational risk}
+
+Quality Intelligence can be misused. The major risks are:
+
+\begin{itemize}[leftmargin=2em]
+  \item false precision from poorly validated models;
+  \item punitive interpretation of defect or commit telemetry;
+  \item automation bias in release decisions;
+  \item privacy exposure through excessive test data retention;
+  \item over-reduction of human, legal, and reputational harm to a monetary loss variable;
+  \item hiding unresolved assumptions behind confidence scores.
+\end{itemize}
+
+Mitigations include model documentation, human oversight, calibration, access control, audit logs, sensitivity analysis, separation between artifact risk and personal evaluation, and explicit residual risk ownership.

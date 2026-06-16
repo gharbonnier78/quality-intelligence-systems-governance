@@ -1,0 +1,84 @@
+\section{Research protocol and validation roadmap}
+
+\subsection{Research questions}
+
+A rigorous research program for \qi{} should answer four questions.
+
+\begin{description}[leftmargin=2.5em]
+  \item[RQ1.] Does representing quality as claim-evidence-decision improve traceability and explainability compared with conventional test reporting?
+  \item[RQ2.] Do Bayesian risk and margin posteriors improve release decisions compared with point-estimate dashboards or expert-only reviews?
+  \item[RQ3.] Can safe-zone and no-safe-zone analysis identify when more testing is economically useful versus when system transformation is required?
+  \item[RQ4.] Does the operating model improve organizational learning by recalibrating estimates, playbooks, and risk priors across projects?
+\end{description}
+
+\subsection{Minimum empirical dataset}
+
+A validation study should collect release-level or component-level data:
+
+\begin{itemize}[leftmargin=2em]
+  \item requirements and change history;
+  \item architecture decision records and affected components;
+  \item risk register entries and treatments;
+  \item test plans, test cases, executions, and evidence attachments;
+  \item defects with detection phase, severity, root cause, and fix effort;
+  \item CI/CD and automation results;
+  \item operational incidents and telemetry after release;
+  \item effort and cost data for development, testing, rework, and operations;
+  \item decision records, go/no-go status, and residual risks accepted.
+\end{itemize}
+
+The unit of analysis must be explicit: requirement, feature, component, release, project, or portfolio. Mixing units can create misleading posteriors.
+
+\subsection{Experimental design}
+
+A defensible validation design includes:
+
+\begin{enumerate}[leftmargin=2em]
+  \item baseline reconstruction of past release decisions using conventional QA indicators;
+  \item \qi{} reconstruction using claim-evidence-decision graphs;
+  \item Bayesian model fitting on historical data with temporal splits;
+  \item prior and posterior predictive checks;
+  \item comparison of model recommendations against actual outcomes;
+  \item sensitivity analysis for risk impact, test effectiveness, margin threshold, and defect leakage;
+  \item qualitative interviews with decision-makers on explainability and usefulness.
+\end{enumerate}
+
+\subsection{Success criteria}
+
+A successful demonstration does not require proving that \qi{} eliminates risk. It requires showing that it improves decision quality. Possible success criteria include:
+
+\begin{itemize}[leftmargin=2em]
+  \item earlier identification of unsupported critical claims;
+  \item fewer release surprises due to explicit residual risk tracking;
+  \item better prioritization of validation effort toward high-information evidence;
+  \item improved traceability for audit and customer communication;
+  \item measurable reduction in unplanned rework or incident response cost;
+  \item more accurate estimation of test effort and release confidence;
+  \item documented cases where no-safe-zone analysis triggered productive redesign.
+\end{itemize}
+
+\subsection{Threats to validity}
+
+\begin{description}[leftmargin=2.5em]
+  \item[Construct validity.] Risk, quality, and value are multi-dimensional. A narrow defect-count proxy may miss user value, operability, compliance, or reputational exposure.
+  \item[Internal validity.] Observed improvements may result from better team discipline rather than the probabilistic model itself.
+  \item[External validity.] A model calibrated on one product family may not transfer to another domain, team, architecture, or regulatory context.
+  \item[Conclusion validity.] Small sample sizes and rare high-impact incidents can make posterior estimates unstable.
+  \item[Ethical validity.] Telemetry and defect data must not be misused for individual blame or intrusive monitoring.
+\end{description}
+
+\subsection{Reproducibility package}
+
+An arXiv-style research package should include:
+
+\begin{itemize}[leftmargin=2em]
+  \item paper source in LaTeX;
+  \item data dictionary and sanitized sample data;
+  \item model code and configuration files;
+  \item scripts to reproduce figures and tables;
+  \item inference artifacts when data cannot be shared;
+  \item a README documenting assumptions, dependencies, and execution steps;
+  \item a limitations statement and intended-use statement.
+\end{itemize}
+
+The methodological bar should be similar to modern empirical software engineering and Bayesian workflow practice: code, data, assumptions, and diagnostics must be inspectable.

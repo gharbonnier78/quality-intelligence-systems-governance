@@ -1,0 +1,103 @@
+\section{Definition of Quality Intelligence}
+
+\subsection{Working definition}
+
+\qi{} is the capability of an engineering organization to convert heterogeneous quality-related signals into auditable, decision-grade confidence about the fitness, risk, compliance, operability, and economic viability of a software-intensive system.
+
+This definition contains five important elements.
+
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Capability.} \qi{} is not a dashboard or a tool. It is a socio-technical capability involving people, process, models, data, and decision rights.
+  \item \textbf{Heterogeneous signals.} Evidence includes requirements, architecture decisions, test executions, review records, defect histories, telemetry, incidents, user analytics, supplier deliverables, legal sign-off, and financial baselines.
+  \item \textbf{Decision-grade confidence.} The output is not raw data; it is confidence suitable for governance decisions.
+  \item \textbf{Fitness and risk.} The question is not only whether the system works as designed, but whether it works as required, under realistic conditions, with acceptable residual exposure.
+  \item \textbf{Auditability.} Every decision must be reconstructable: what was claimed, what was assumed, what evidence was observed, how confidence changed, what risk remained, and who accepted it.
+\end{enumerate}
+
+\subsection{From quality control to quality intelligence}
+
+\begin{table}[h]
+\centering
+\caption{Evolution from quality control to quality intelligence.}
+\begin{tabularx}{\linewidth}{p{0.22\linewidth}X X}
+\toprule
+Dimension & Conventional QA / QC & Quality Intelligence \\
+\midrule
+Primary question & Did the system pass the planned tests? & Has uncertainty been reduced enough to decide responsibly? \\
+Unit of work & Test case, defect, test plan & Claim, assumption, evidence, posterior, residual risk \\
+Evidence semantics & Result status: pass/fail/blocked & Information gain with respect to a decision \\
+Governance role & Report quality status & Support go/no-go, conditional go, mitigation, redesign, or scope negotiation \\
+Risk handling & Risk matrix, severity, priority & Probabilistic residual risk and decision threshold \\
+Economics & Test budget tracking & Margin and risk exposure under uncertainty \\
+Lifecycle & Mostly pre-release & From presales and design through operation and incident learning \\
+AI use & Test generation or summarization & Hypothesis exploration, evidence retrieval, anomaly detection, decision support \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Claim, assumption, hypothesis}
+
+A recurring source of confusion is the difference between assumptions and hypotheses. \qi{} uses the following rule.
+
+\begin{quote}
+An \textbf{assumption} is a proposition used as a basis for planning or decision-making without immediate falsification design. A \textbf{hypothesis} is a proposition whose uncertainty is material enough that the organization deliberately defines evidence that could confirm, falsify, or revise it.
+\end{quote}
+
+A practical classification test is:
+
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Q1:} If this proposition is false, can it materially alter cost, risk, value, compliance, or operability?
+  \item \textbf{Q2:} Is the proposition currently uncertain, disputed, or weakly evidenced?
+  \item \textbf{Q3:} Can we design evidence that would change our belief about it?
+\end{enumerate}
+
+If Q1--Q3 are all answered yes, the proposition should be treated as a hypothesis with an explicit prior, evidence plan, and update rule. If Q1 is yes but Q3 is no, it remains an assumption with residual exposure. If Q1 is no, it is documented but not a priority for decision intelligence.
+
+For assumptions, an exposure score can be defined as
+
+\begin{equation}
+R_0^{A} = P(A \text{ false}) \times I(A \text{ false}) \times d_A,
+\end{equation}
+
+where $I$ is impact and $d_A$ is a dependency multiplier capturing how many downstream claims depend on the assumption. This is not a probability; it is a dimensionless exposure score used for prioritization.
+
+\subsection{Epistemic and aleatory uncertainty}
+
+\qi{} explicitly separates epistemic and aleatory uncertainty. Epistemic uncertainty is uncertainty due to lack of knowledge; it can be reduced through evidence. Aleatory uncertainty is inherent variability; it can be modeled, bounded, and accepted, but not eliminated.
+
+This distinction prevents a common governance error: demanding more tests to eliminate uncertainty that is not reducible. For example, user behavior variability, field device diversity, or external service instability may have irreducible components. Tests may quantify and bound them, but cannot remove them. Conversely, ambiguity in requirements, missing interface contracts, untested data migration rules, and unknown performance bottlenecks are epistemic and should drive evidence strategy.
+
+\subsection{The core decision loop}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=1.1cm,
+  box/.style={draw, rounded corners, thick, align=center, minimum height=0.9cm, minimum width=2.5cm, fill=blue!4},
+  dec/.style={draw, diamond, thick, align=center, aspect=2.1, fill=orange!10},
+  arr/.style={-{Latex[length=3mm]}, thick}
+]
+
+\node[box] (claim) {Claim};
+\node[box, right=of claim] (assump) {Assumptions\\Hypotheses};
+\node[box, right=of assump] (evid) {Evidence\\Strategy};
+\node[box, right=of evid] (update) {Confidence\\Update};
+\node[box, below=of update] (risk) {Residual Risk\\and Margin};
+\node[dec, left=of risk] (decision) {Decision};
+\node[box, left=of decision] (learn) {Learning\\Backlog};
+
+\draw[arr] (claim) -- (assump);
+\draw[arr] (assump) -- (evid);
+\draw[arr] (evid) -- (update);
+\draw[arr] (update) -- (risk);
+\draw[arr] (risk) -- (decision);
+\draw[arr] (decision) -- node[above] {revise} (learn);
+\draw[arr] (learn) |- (assump);
+\draw[arr] (decision) |- ++(0,-1.0) -| node[pos=0.25, below] {go / no-go / transform} (claim);
+
+\end{tikzpicture}
+\caption{Quality Intelligence decision loop. Evidence is valuable only insofar as it changes confidence in claims that matter for decisions.}
+\label{fig:qi-loop}
+\end{figure}
+
+The loop in \Cref{fig:qi-loop} is the nucleus of the framework. It can operate at multiple scales: a requirement, an interface, a feature, a release, a supplier deliverable, an operational readiness gate, or an executive transformation decision.

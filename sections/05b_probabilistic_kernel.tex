@@ -1,0 +1,22 @@
+\section{The Probabilistic Master Test Plan as a Decision Kernel}
+\label{sec:kernel}
+
+The Quality Intelligence architecture is intentionally broader than any single statistical model. Nevertheless, it requires executable decision kernels that transform evidence into governed action. A probabilistic Master Test Plan (MTP) is one such kernel. It operationalizes the transition from evidence to decision by connecting posterior uncertainty, residual risk, test investment, and project economics.
+
+Let $\theta$ denote uncertain system and delivery parameters, including initial risk $R_0$, test effectiveness $\beta$, incident impact $L$, development cost $C_{\mathrm{dev}}$, and transformation cost $C_{\mathrm{tr}}$. For test investment $u$, a generic residual-risk model is
+\begin{equation}
+R(u,\theta)=R_0\,g(u;\beta), \qquad g'(u;\beta)<0,
+\end{equation}
+and the adjusted project margin is
+\begin{equation}
+M(u,\theta)=P-C_{\mathrm{dev}}-C_{\mathrm{test}}(u)-C_{\mathrm{tr}}-L\,R(u,\theta).
+\end{equation}
+The evidence bundle $E$ updates the distribution of $\theta$ through Bayesian inference. The release-safe set must then be defined using the \emph{joint} posterior event, not two disconnected marginal probabilities:
+\begin{equation}
+\mathcal{S}_{\alpha}=\left\{u:\Pr\left[M(u,\theta)\ge M_{\min}\ \land\ R(u,\theta)\le R_{\max}\mid E\right]\ge\alpha\right\}.
+\end{equation}
+This formulation is important. Requiring each marginal probability to exceed $0.95$ does not itself guarantee a $0.95$ probability that both conditions hold simultaneously. A Quality Intelligence implementation should therefore retain sample-level dependence and calculate the joint success event directly.
+
+When $\mathcal{S}_{\alpha}$ is non-empty, governance may select the minimum-cost, maximum-margin, or most robust point within it. When $\mathcal{S}_{\alpha}=\varnothing$, the correct output is not automatically ``more testing.'' It is a structural diagnosis: under current assumptions and constraints, no economically admissible testing strategy purchases sufficient confidence. Candidate actions include architectural refactoring, blast-radius reduction, improved observability, better testability, scope reduction, staged deployment, contractual renegotiation, or a NO-BID/NO-GO decision.
+
+The companion methods paper, \emph{Bayesian-Economic Quality Governance}, specifies and evaluates this kernel computationally. It should be read as one implementation of Quality Intelligence rather than as a complete definition of the discipline.
