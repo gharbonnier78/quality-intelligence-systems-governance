@@ -10,6 +10,10 @@ This package contains an arXiv/scientific-style whitepaper:
   </a>
 </p>
 
+## Research notes
+
+- [From Detection to Actionability: Evidence Signals at Industrial Scale](notes/industrial-evidence-signals-calibre-vision-ai.md) — a sanitized industrial case and falsifiable research design connecting coverage, detection power, evidence actionability and accountable decisions.
+
 ## Build
 
 Run:
@@ -29,6 +33,7 @@ make
 
 - `main.tex`: main LaTeX entry point
 - `sections/`: paper sections and appendices
+- `notes/`: exploratory research notes that may inform future paper revisions
 - `refs_manual.tex`: self-contained bibliography for environments without BibTeX
 - `refs.bib`: BibTeX bibliography source retained for future use
 - `figures/`: reserved for generated figures; current diagrams are TikZ/PGFPlots in the source
