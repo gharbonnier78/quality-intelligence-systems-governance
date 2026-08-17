@@ -72,13 +72,13 @@ Here, $o_i$ is an observation, $x_i$ its system/execution context, and $p_i$ its
 A signalizer proposes a partition or overlapping family:
 
 $$
-G_{theta}(E) = \{S_1, ..., S_K\}
+G_{\theta}(E) = \{S_1, ..., S_K\}
 $$
 
 A ranking function then orders Signals for a decision context $d$:
 
 $$
-R(S_k \mid d) = f(criticality, uncertainty, novelty, scope, action\ cost)
+R(S_k \mid d) = f(criticality, uncertainty, novelty, scope, actionCost)
 $$
 
 The following invariants are more important than the choice of model:
@@ -88,7 +88,7 @@ The following invariants are more important than the choice of model:
 - **provenance:** transformations, versions and source authority are recorded;
 - **critical-outlier retention:** rare high-consequence evidence cannot disappear inside a dominant cluster;
 - **abstention:** uncertain grouping is exposed rather than silently hardened into a cause;
-- **authority separation:** $G_{theta}$ cannot rewrite authoritative detector outcomes;
+- **authority separation:** $G_{\theta}$ cannot rewrite authoritative detector outcomes;
 - **human accountability:** the validated cause, remediation and residual risk remain human-owned decisions.
 
 Signals may overlap when one observation contributes to several investigation hypotheses. A forced partition should not be mistaken for the causal structure of the system.
