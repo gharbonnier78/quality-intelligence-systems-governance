@@ -61,35 +61,34 @@ The public source omits model architecture, features, training data, validation 
 
 ## 4. A formal Quality Intelligence view
 
-Let the authoritative detectors produce a contextual evidence population
+Let the authoritative detectors produce a contextual evidence population:
 
-[
-mathcal{E} = {e_i=(o_i,x_i,p_i)}_{i=1}^{n},
-]
+$$
+E = \{e_i = (o_i, x_i, p_i)\}_{i=1}^{n}
+$$
 
-where (o_i) is an observation, (x_i) its system/execution context, and (p_i) its provenance.
+Here, $o_i$ is an observation, $x_i$ its system/execution context, and $p_i$ its provenance.
 
-A signalizer proposes a partition or overlapping family
+A signalizer proposes a partition or overlapping family:
 
-[
-G_{	heta}(mathcal{E}) = {S_1,ldots,S_K},
-]
+$$
+G_{theta}(E) = \{S_1, ..., S_K\}
+$$
 
-and a ranking function orders Signals for a decision context (d):
+A ranking function then orders Signals for a decision context $d$:
 
-[
-R(S_kmid d) = f(	ext{criticality},	ext{uncertainty},	ext{novelty},
-                 	ext{scope},	ext{action cost}).
-]
+$$
+R(S_k \mid d) = f(criticality, uncertainty, novelty, scope, action\ cost)
+$$
 
 The following invariants are more important than the choice of model:
 
 - **completeness:** all authoritative observations remain represented;
-- **reversibility:** every (S_k) resolves to its constituent evidence;
+- **reversibility:** every $S_k$ resolves to its constituent evidence;
 - **provenance:** transformations, versions and source authority are recorded;
 - **critical-outlier retention:** rare high-consequence evidence cannot disappear inside a dominant cluster;
 - **abstention:** uncertain grouping is exposed rather than silently hardened into a cause;
-- **authority separation:** (G_{	heta}) cannot rewrite authoritative detector outcomes;
+- **authority separation:** $G_{theta}$ cannot rewrite authoritative detector outcomes;
 - **human accountability:** the validated cause, remediation and residual risk remain human-owned decisions.
 
 Signals may overlap when one observation contributes to several investigation hypotheses. A forced partition should not be mistaken for the causal structure of the system.
